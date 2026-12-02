@@ -1,0 +1,49 @@
+// =============================================================
+// NAVBAR
+// 인트로 다음으로 navbar를 위치시킨다.
+// nav가 상단 위쪽에 닿으면 고정시킨다.
+// =============================================================
+
+@use "../variables" as v;
+@use "../mixins" as m;
+
+.nav {
+  &__container {
+    height: v.$sp-9;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+    background-color: saddlebrown;
+  }
+  &__list {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: v.$marquee-gap;
+  }
+  &__item {
+    a {
+      display: block;
+      font-size: v.$fs-xs;
+      font-weight: v.$fw-regular;
+      color: v.$gray-600;
+      padding: 6px 25px;
+      border: 1px solid v.$gray-600;
+      border-radius: 20px;
+    }
+  }
+}
+
+.hidden {
+  transform: translateY(-100%);
+}
+
+//height: v.$band-h-pc;

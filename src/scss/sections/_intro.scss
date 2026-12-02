@@ -13,6 +13,7 @@
   height: 100vh; // 폴백
   height: 100svh; // 주소창이 떠 있어도 아래 띠까지 보이게
   overflow: hidden;
+  margin-bottom: v.$sp-7;
 
   // 아스키 아트 캔버스 — 남는 높이를 모두 가져간다
   &__canvas {

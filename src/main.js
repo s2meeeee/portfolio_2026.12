@@ -4,3 +4,4 @@ import "./scss/style.scss";
 // import './js/gnb.js';
 // import './js/marquee.js';
 import "./js/intro_ascii.js";
+import "./js/nav.js";
