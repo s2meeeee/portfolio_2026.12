@@ -1,0 +1,139 @@
+// =============================================================
+// COMMON — 섹션을 가리지 않고 쓰이는 공통 클래스
+// =============================================================
+@use "variables" as v;
+@use "mixins" as m;
+
+// -------------------------------------------------------------
+// 1. 레이아웃
+// -------------------------------------------------------------
+// 콘텐츠 폭 + 좌우 여백
+.inner {
+  @include m.inner;
+}
+
+// 섹션 프레임 폭(1440)까지 쓰는 넓은 경우
+.inner--wide {
+  max-width: v.$layout-max;
+}
+
+// 좌우 끝까지 꽉 차는 영역 (롤링 띠, 프로젝트 비주얼)
+.full-bleed {
+  width: 100%;
+}
+
+// 모든 section 공통 상하 여백
+.section {
+  @include m.section-space;
+}
+
+.section--dark {
+  color: v.$color-text-invert;
+  background-color: v.$color-bg-dark;
+}
+
+// 섹션 헤더 (project / Design 타이틀 + 밑의 "--")
+// 타이틀은 .t-title, 밑의 "--" 는 .t-num 을 함께 쓴다.
+.section-head {
+  text-align: center;
+
+  > * + * {
+    margin-top: v.$sp-5;
+  }
+}
+
+// -------------------------------------------------------------
+// 2. 타이포 공통 클래스
+// -------------------------------------------------------------
+// 영문 디스플레이 (portfolio / thank you.)
+.t-display {
+  @include m.display(v.$fs-display);
+
+  @include m.tablet {
+    font-size: v.$fs-title;
+  }
+  @include m.mobile {
+    font-size: v.$fs-display-mo;
+  }
+}
+
+// 섹션 타이틀 (project / Design)
+.t-title {
+  @include m.display(v.$fs-title);
+
+  @include m.mobile {
+    font-size: v.$fs-title-mo;
+  }
+}
+
+// 넘버링 (01 / 02 / 03) 및 "--"
+.t-num {
+  font-family: v.$font-base;
+  font-weight: v.$fw-light;
+  font-size: v.$fs-num;
+  line-height: v.$lh-tight;
+
+  @include m.mobile {
+    font-size: v.$fs-num-mo;
+  }
+}
+
+// 본문
+.t-body {
+  @include m.body-text;
+
+  @include m.mobile {
+    font-size: v.$fs-md-mo;
+  }
+}
+
+// 보조 라벨 (Development / Design / copyright)
+.t-sub {
+  @include m.body-text(v.$fs-sm);
+  color: v.$color-text-sub;
+}
+
+// 작은 라벨 (web | 퍼블리싱)
+.t-label {
+  @include m.body-text(v.$fs-xs);
+  color: v.$color-text-muted;
+}
+
+// 소제목 (CERTIFICATE / APPLICATION TOOL / WORK EXPERIENCE)
+.t-heading {
+  @include m.body-text(v.$fs-md);
+  font-weight: v.$fw-bold;
+}
+
+// 포인트 서명 (Seonmi Sim)
+.t-signature {
+  font-family: v.$font-point;
+  font-size: v.$fs-signature;
+  line-height: v.$lh-tight;
+  color: v.$color-text-point;
+}
+
+// -------------------------------------------------------------
+// 3. 접근성 유틸
+// -------------------------------------------------------------
+.sr-only {
+  @include m.sr-only;
+}
+
+// 본문 바로가기 링크
+.skip-nav {
+  @include m.sr-only;
+
+  &:focus {
+    position: fixed;
+    top: v.$sp-2;
+    left: v.$sp-2;
+    z-index: v.$z-header + 1;
+    width: auto;
+    height: auto;
+    padding: v.$sp-2 v.$sp-4;
+    clip-path: none;
+    color: v.$color-text-invert;
+    background-color: v.$color-bg-dark;
+  }
+}

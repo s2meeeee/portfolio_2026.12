@@ -1,0 +1,110 @@
+// =============================================================
+// BASE — reset + 문서 기본 타이포
+// =============================================================
+@use "variables" as v;
+@use "mixins" as m;
+
+// -------------------------------------------------------------
+// 1. 웹폰트 — 세 폰트 모두 index.html 의 Google Fonts <link> 로 불러온다.
+//    Roboto       : 디스플레이 (타이틀, GNB)        — 500, 700
+//    Noto Sans KR : 기본 (본문)                     — 300, 400, 700
+//    Chewy        : 포인트 (About 이름)             — 400 단일
+//    별도 @font-face 는 필요 없다.
+// -------------------------------------------------------------
+
+// -------------------------------------------------------------
+// 2. Reset
+// -------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+html {
+  font-size: v.$root-font-size; // 16px — 브라우저 기본값 유지
+  scroll-behavior: smooth;
+
+  @include m.reduce-motion {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: v.$font-base;
+  font-size: v.$fs-md;
+  font-weight: v.$fw-regular;
+  line-height: v.$lh-base;
+  color: v.$color-text;
+  background-color: v.$color-bg;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all; // 한글 단어 단위 줄바꿈
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+address {
+  font-style: normal;
+}
+
+// 키보드 포커스는 반드시 보이게 (접근성)
+:focus-visible {
+  outline: 2px solid v.$color-text-point;
+  outline-offset: 2px;
+}
+
+// -------------------------------------------------------------
+// 3. 공통 애니메이션 keyframes
+// -------------------------------------------------------------
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

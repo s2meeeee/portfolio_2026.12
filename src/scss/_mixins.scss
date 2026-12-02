@@ -1,0 +1,128 @@
+// =============================================================
+// MIXINS
+// 반복되는 패턴만 등록. 한 번만 쓰는 스타일은 믹스인으로 만들지 않는다.
+// =============================================================
+@use 'variables' as v;
+
+// -------------------------------------------------------------
+// 1. 반응형  (PC 시안이 기준이므로 데스크톱 퍼스트 / max-width)
+// -------------------------------------------------------------
+@mixin tablet {
+  @media (max-width: #{v.$bp-pc - 1px}) { @content; }   // 1199 이하
+}
+
+@mixin mobile {
+  @media (max-width: #{v.$bp-tablet - 1px}) { @content; } // 767 이하
+}
+
+// 태블릿 구간만 (768 ~ 1199)
+@mixin tablet-only {
+  @media (min-width: v.$bp-tablet) and (max-width: #{v.$bp-pc - 1px}) { @content; }
+}
+
+// -------------------------------------------------------------
+// 2. 레이아웃
+// -------------------------------------------------------------
+// 콘텐츠 가운데 정렬 + 좌우 여백
+@mixin inner($max: v.$content-max) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: v.$gutter-pc;
+
+  @include tablet { padding-inline: v.$gutter-tablet; }
+  @include mobile { padding-inline: v.$gutter-mo; }
+}
+
+// 섹션 상하 여백
+@mixin section-space {
+  padding-block: v.$section-pt-pc;
+
+  @include tablet { padding-block: v.$section-pt-tablet; }
+  @include mobile { padding-block: v.$section-pt-mo; }
+}
+
+// flex 단축
+@mixin flex($justify: flex-start, $align: center, $direction: row, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 { gap: $gap; }
+}
+
+// 요소를 부모 기준 정중앙에
+@mixin center-abs {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// 비율 고정 박스 (이미지 영역)
+@mixin ratio($w, $h) {
+  position: relative;
+  aspect-ratio: #{$w} / #{$h};
+
+  > img,
+  > video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// -------------------------------------------------------------
+// 3. 타이포
+// -------------------------------------------------------------
+// 영문 디스플레이 타이틀 (portfolio / project / Design / thank you.)
+@mixin display($size: v.$fs-display) {
+  font-family: v.$font-display;
+  font-weight: v.$fw-bold;
+  font-size: $size;
+  line-height: v.$lh-tight;
+  letter-spacing: v.$ls-tight;
+}
+
+// 본문
+@mixin body-text($size: v.$fs-md) {
+  font-family: v.$font-base;
+  font-weight: v.$fw-regular;
+  font-size: $size;
+  line-height: v.$lh-base;
+}
+
+// n줄 말줄임
+@mixin ellipsis($line: 1) {
+  @if $line == 1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $line;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// -------------------------------------------------------------
+// 4. 접근성
+// -------------------------------------------------------------
+// 화면에서만 숨기고 스크린리더에는 읽히게
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// 모션 최소화 환경에서 애니메이션 끄기
+@mixin reduce-motion {
+  @media (prefers-reduced-motion: reduce) { @content; }
+}

@@ -1,0 +1,302 @@
+// =============================================================
+// COMPONENTS — 두 군데 이상 반복되는 UI 조각
+// 클래스 네이밍: BEM (block__element--modifier)
+// 중첩은 최대 3단계까지만 사용
+// =============================================================
+@use "variables" as v;
+@use "mixins" as m;
+
+// -------------------------------------------------------------
+// 1. 알약 (GNB 메뉴)
+//    시안 2:7~2:18 — 80 x 25 / radius 50 / border #8a8a8a / Roboto Medium 12
+// -------------------------------------------------------------
+.pill {
+  @include m.flex(center, center);
+
+  min-width: v.rem(80);
+  min-height: v.rem(25);
+  padding-inline: v.$sp-3;
+  font-family: v.$font-display;
+  font-weight: v.$fw-medium;
+  font-size: v.$fs-xs;
+  color: v.$color-text-muted;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-pill;
+  transition:
+    color v.$transition-base,
+    border-color v.$transition-base;
+
+  &:hover,
+  &:focus-visible {
+    color: v.$color-text;
+    border-color: v.$color-text;
+  }
+
+  // 현재 보고 있는 섹션
+  &--active {
+    color: v.$color-text;
+    border-color: v.$color-text;
+  }
+}
+
+// -------------------------------------------------------------
+// 2. 무한 롤링 띠 (marquee)  ── CSS 만으로 동작, JS 없음
+//
+//    시안에서 4종 반복 — 인트로 / 롯데홈쇼핑 로고 / ONE / OLED
+//    섹션에 묶이지 않는 독립 블록이라 어디서든 그대로 쓴다.
+//
+//    마크업
+//      <div class="marquee" aria-hidden="true">
+//        <ul class="marquee__track">
+//          <li class="marquee__item"><img src="..." alt=""></li>
+//          ... 같은 세트를 정확히 2벌
+//        </ul>
+//      </div>
+//
+//    원리
+//      트랙을 가로로 늘어놓고 -50% 만큼 밀었다가 0 으로 되돌린다.
+//      앞 절반과 뒤 절반이 같은 그림이라 되돌아가는 순간이 안 보인다.
+//      → 아이템 개수는 반드시 짝수, 앞뒤 절반이 동일해야 한다.
+//      → 한 벌(전체의 절반)이 화면 폭보다 넓어야 빈칸이 안 생긴다.
+//
+//    속도 조절은 --marquee-duration 하나만 바꾸면 된다.
+// -------------------------------------------------------------
+.marquee {
+  --marquee-duration: #{v.$marquee-duration-pc};
+
+  flex: 0 0 auto; // flex 레이아웃 안에서 높이를 지킨다
+  height: v.$band-h-pc;
+  overflow: hidden;
+
+  @include m.tablet {
+    height: v.$band-h-tablet;
+  }
+
+  @include m.mobile {
+    --marquee-duration: #{v.$marquee-duration-mo};
+    height: v.$band-h-mo;
+  }
+
+  &__track {
+    display: flex;
+    align-items: center;
+    width: max-content; // -50% 가 "트랙 전체"의 절반이 되도록
+    height: 100%;
+    animation: marquee-scroll var(--marquee-duration) linear infinite;
+
+    @include m.reduce-motion {
+      animation: none;
+    }
+  }
+
+  &__item {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-inline: v.$marquee-gap;
+
+    // 세로 기준 — 높이만 정하고 가로는 비율대로 따라오게 한다
+    img {
+      width: auto;
+      height: v.$marquee-img-h;
+    }
+  }
+
+  // 반대 방향
+  &--reverse &__track {
+    animation-direction: reverse;
+  }
+
+  // 어두운 배경 (OLED 띠)
+  &--dark {
+    color: v.$color-text-invert;
+    background-color: v.$color-bg-dark;
+  }
+
+  // 마우스 올리면 멈춤
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+}
+
+// -------------------------------------------------------------
+// 3. 스킬 아이콘
+//    시안 PC 30 x 30 / 모바일 50 x 50, radius 5
+//    브랜드 고유색은 마크업에서 --icon-bg 커스텀 속성으로 지정
+//    예) <span class="skill-icon" style="--icon-bg:#f16529">
+// -------------------------------------------------------------
+.skill-icon {
+  @include m.flex(center, center);
+
+  width: v.rem(30);
+  height: v.rem(30);
+  border-radius: v.$radius-sm;
+  background-color: var(--icon-bg, transparent);
+  overflow: hidden;
+
+  @include m.mobile {
+    width: v.rem(50);
+    height: v.rem(50);
+  }
+
+  > img,
+  > svg {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+  }
+
+  &--shadow {
+    box-shadow: v.$shadow-icon;
+  }
+}
+
+.skill-list {
+  @include m.flex(flex-start, center, row, v.$sp-3);
+  flex-wrap: wrap;
+}
+
+// -------------------------------------------------------------
+// 4. SITE VIEW 링크 (프로젝트 카드 3곳 반복)
+//    시안 2:89 — Noto Sans KR Bold 25px(→24) + 꺾쇠 3개
+//    마크업: <a class="site-view">SITE VIEW
+//              <span class="site-view__arrows" aria-hidden="true">
+//                <i></i><i></i><i></i>
+//              </span>
+//            </a>
+// -------------------------------------------------------------
+.site-view {
+  @include m.flex(flex-start, center, row, v.$sp-3);
+
+  width: fit-content;
+  font-family: v.$font-base;
+  font-weight: v.$fw-bold;
+  font-size: v.$fs-lg;
+  color: v.$color-text-invert;
+  transition:
+    gap v.$transition-base,
+    opacity v.$transition-base;
+
+  &__arrows {
+    @include m.flex(flex-start, center, row, 1px);
+  }
+
+  // 꺾쇠 하나 — 테두리 두 변을 45도 회전
+  i {
+    width: v.rem(9);
+    height: v.rem(9);
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  &:hover,
+  &:focus-visible {
+    gap: v.$sp-4;
+    opacity: 0.75;
+  }
+
+  // 밝은 배경에서 쓸 때
+  &--dark {
+    color: v.$color-text;
+  }
+}
+
+// -------------------------------------------------------------
+// 5. 프로젝트 카드 — 비주얼 위에 올라가는 반투명 텍스트 패널
+//    시안 2:84~2:99 (3개 섹션 동일 구조, 좌/우 위치만 다름)
+// -------------------------------------------------------------
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: v.rem(480);
+  padding: v.$sp-10 v.$sp-8;
+  color: v.$color-text-invert;
+  background-color: v.$color-overlay;
+
+  @include m.tablet {
+    width: 45%;
+    padding: v.$sp-8 v.$sp-6;
+  }
+
+  @include m.mobile {
+    width: 100%;
+    padding: v.$sp-7 v.$sp-5;
+  }
+
+  &__label {
+    font-size: v.$fs-xs;
+    color: v.$color-text-on-dark;
+  }
+
+  &__title {
+    margin-top: v.$sp-3;
+    font-size: v.$fs-xl;
+    font-weight: v.$fw-bold;
+
+    @include m.mobile {
+      font-size: v.$fs-xl-mo;
+    }
+  }
+
+  &__desc {
+    margin-top: v.$sp-7;
+    font-size: v.$fs-md;
+    line-height: v.$lh-loose;
+
+    @include m.mobile {
+      font-size: v.$fs-md-mo;
+    }
+  }
+
+  .site-view {
+    margin-top: v.$sp-10;
+  }
+}
+
+// -------------------------------------------------------------
+// 6. 정보 리스트 (CERTIFICATE / WORK EXPERIENCE)
+//    시안: 날짜는 #878787, 내용은 검정 — dl 구조 권장
+// -------------------------------------------------------------
+.info-list {
+  &__item {
+    @include m.flex(flex-start, baseline, row, v.$sp-2);
+    font-size: v.$fs-md;
+    line-height: 2;
+
+    @include m.mobile {
+      font-size: v.$fs-md-mo;
+    }
+  }
+
+  &__date {
+    flex: 0 0 auto;
+    color: v.$color-text-muted;
+  }
+}
+
+// -------------------------------------------------------------
+// 7. SNS 리스트 (footer)
+//    시안 2:232~2:234 — 38 x 38, 간격 30
+// -------------------------------------------------------------
+.sns-list {
+  @include m.flex(center, center, row, v.$sp-6);
+
+  &__link {
+    display: block;
+    width: v.rem(38);
+    height: v.rem(38);
+    transition:
+      transform v.$transition-base,
+      opacity v.$transition-base;
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-4px);
+      opacity: 0.8;
+    }
+  }
+}
