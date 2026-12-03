@@ -1,22 +1,27 @@
-let lastScrollY = window.scrollY;
-const navbar = document.getElementById("nav");
+const nav = document.getElementById("nav");
 
-window.addEventListener("scroll", () => {
-  const currentScrollY = window.scrollY;
+let navTop = nav.offsetTop; // 문서 상단 기준 nav 자리
+let lastY = window.scrollY;
 
-  if (currentScrollY < lastScrollY) {
-    navbar.classList.add("hidden");
-  } else {
-    navbar.classList.remove("hidden");
-  }
-
-  lastScrollY = currentScrollY;
+// 100svh 라서 창 크기가 바뀌면 기준값도 바뀐다
+window.addEventListener("resize", () => {
+  navTop = nav.offsetTop;
 });
 
-// const navItem = document.getElementsByClassName("nav__link");
+window.addEventListener("scroll", () => {
+  const y = window.scrollY;
+  const stuck = y >= navTop; // nav 가 상단에 붙었는가
 
-// navItem.addEventListener(){
-//     if(){
+  nav.classList.toggle("nav__container--hidden", stuck && y > lastY);
+  lastY = y;
+});
 
-//     }
-// }
+const navList = document.querySelector(".nav__list");
+
+navList.addEventListener("click", (e) => {
+  const link = e.target.closest(".nav__link");
+  if (!link) return; // 링크가 아닌 빈 곳을 눌렀으면 무시
+
+  navList.querySelector(".pill--active")?.classList.remove("pill--active");
+  link.classList.add("pill--active");
+});

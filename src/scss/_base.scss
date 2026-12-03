@@ -48,6 +48,7 @@ ol {
 html {
   font-size: v.$root-font-size; // 16px — 브라우저 기본값 유지
   scroll-behavior: smooth;
+  scroll-padding-top: v.$sp-9; // 앵커 점프가 sticky nav(64px) 아래에서 멈추게
 
   @include m.reduce-motion {
     scroll-behavior: auto;

@@ -1,0 +1,102 @@
+// =============================================================
+// ABOUT
+// 3단 — ① 프로필 사진 / ② 이름·소개·WORK EXPERIENCE / ③ CERTIFICATE·APPLICATION TOOL
+//
+// 시안이 러프한 초안이라 열 폭(300 / 본문 / 300)만 따르고,
+// 간격은 아래 두 규칙으로 통일했다.
+//   · 블록과 블록 사이      $sp-9 (64px)
+//   · 소제목과 그 내용 사이  $sp-3 (12px)
+// =============================================================
+@use "../variables" as v;
+@use "../mixins" as m;
+
+.about {
+  &__inner {
+    @include m.inner(v.$layout-max);
+
+    display: grid;
+    grid-template-columns: v.rem(300) minmax(0, 1fr) v.rem(300);
+    gap: v.$sp-10;
+    align-items: start;
+
+    // 태블릿 — 사진 + 소개 2단, 세 번째 열은 아래로 내려 가로 전체를 쓴다
+    @include m.tablet {
+      grid-template-columns: v.rem(240) minmax(0, 1fr);
+      gap: v.$sp-9;
+    }
+
+    @include m.mobile {
+      grid-template-columns: 1fr;
+      gap: v.$sp-8;
+    }
+  }
+
+  // ① 사진 — 시안처럼 옆 열 기준 세로 가운데에 건다
+  &__photo {
+    align-self: center;
+    width: 100%;
+    max-width: v.rem(300);
+    aspect-ratio: 6 / 7; // 시안 300 x 350
+    overflow: hidden;
+    border-radius: v.$radius-sm;
+    background-color: v.$color-bg-placeholder; // 이미지 로드 전 자리
+
+    @include m.mobile {
+      max-width: v.rem(200);
+      margin-inline: auto;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // ② 소개 열
+  &__profile {
+    @include m.flex(flex-start, stretch, column, v.$sp-9);
+  }
+
+  // 이름과 소개 문단은 한 덩어리로 붙여 둔다
+  &__intro {
+    @include m.flex(flex-start, stretch, column, v.$sp-3);
+  }
+
+  &__bio {
+    p + p {
+      margin-top: v.$sp-5; // 시안의 빈 줄 한 칸
+    }
+  }
+
+  // ③ 오른쪽 열 — 태블릿에서는 가로 전체를 쓰며 2단이 된다
+  &__side {
+    display: grid;
+    gap: v.$sp-9;
+
+    @include m.tablet {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: v.$sp-10;
+    }
+
+    @include m.mobile {
+      grid-template-columns: 1fr;
+      gap: v.$sp-8;
+    }
+  }
+
+  // 소제목 + 내용 묶음 (CERTIFICATE / WORK EXPERIENCE)
+  &__block {
+    @include m.flex(flex-start, stretch, column, v.$sp-3);
+  }
+
+  // APPLICATION TOOL — 제목과 그룹, 그룹과 그룹 모두 같은 간격
+  &__skills {
+    @include m.flex(flex-start, stretch, column, v.$sp-5);
+  }
+
+  &__group {
+    @include m.flex(flex-start, stretch, column, v.$sp-3);
+  }
+}

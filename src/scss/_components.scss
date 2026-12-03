@@ -135,11 +135,6 @@
   background-color: var(--icon-bg, transparent);
   overflow: hidden;
 
-  @include m.mobile {
-    width: v.rem(50);
-    height: v.rem(50);
-  }
-
   > img,
   > svg {
     width: 85%;
