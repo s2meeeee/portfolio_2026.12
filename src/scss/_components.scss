@@ -62,7 +62,10 @@
 //    속도 조절은 --marquee-duration 하나만 바꾸면 된다.
 // -------------------------------------------------------------
 .marquee {
+  // 띠마다 다른 값은 커스텀 속성으로 받는다 (아래 --lotte / --one / --oled)
   --marquee-duration: #{v.$marquee-duration-pc};
+  --marquee-img-h: #{v.$marquee-img-h};
+  --marquee-gap: #{v.$marquee-gap};
 
   flex: 0 0 auto; // flex 레이아웃 안에서 높이를 지킨다
   height: v.$band-h-pc;
@@ -94,12 +97,12 @@
     display: flex;
     align-items: center;
     height: 100%;
-    padding-inline: v.$marquee-gap;
+    padding-inline: var(--marquee-gap);
 
     // 세로 기준 — 높이만 정하고 가로는 비율대로 따라오게 한다
     img {
       width: auto;
-      height: v.$marquee-img-h;
+      height: var(--marquee-img-h);
     }
   }
 
@@ -108,10 +111,31 @@
     animation-direction: reverse;
   }
 
-  // 어두운 배경 (OLED 띠)
+  // 어두운 배경
   &--dark {
     color: v.$color-text-invert;
     background-color: v.$color-bg-dark;
+  }
+
+  // ---- 프로젝트 띠 3종 — 시안 렌더에서 뽑은 값 ----
+  // 롯데홈쇼핑 : 흰 배경 + 위아래 빨간 선, 로고 높이 65.8 / 111
+  &--lotte {
+    --marquee-img-h: 60%;
+
+    background-color: v.$color-bg;
+    border-block: v.$marquee-line-w solid v.$brand-lotte;
+  }
+
+  // 원치과 : 검은 배경(--dark 와 함께), 로고 높이 71 / 111, 간격 100
+  &--one {
+    --marquee-img-h: 64%;
+    --marquee-gap: #{v.$sp-7};
+  }
+
+  // LG OLED : 검은 배경(--dark 와 함께), 로고 높이 43 / 111, 간격 40
+  &--oled {
+    --marquee-img-h: 40%;
+    --marquee-gap: #{v.$sp-4};
   }
 
   // 마우스 올리면 멈춤
@@ -129,8 +153,8 @@
 .skill-icon {
   @include m.flex(center, center);
 
-  width: v.rem(30);
-  height: v.rem(30);
+  width: v.rem(37);
+  height: v.rem(37);
   border-radius: v.$radius-sm;
   background-color: var(--icon-bg, transparent);
   overflow: hidden;
@@ -148,7 +172,7 @@
 }
 
 .skill-list {
-  @include m.flex(flex-start, center, row, v.$sp-3);
+  @include m.flex(flex-start, center, row, v.$sp-1);
   flex-wrap: wrap;
 }
 
@@ -244,6 +268,11 @@
 
     @include m.mobile {
       font-size: v.$fs-md-mo;
+    }
+
+    // ul 로 쓸 때 항목 사이를 벌린다
+    li + li {
+      margin-top: v.$sp-5;
     }
   }
 

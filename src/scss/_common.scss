@@ -137,3 +137,41 @@
     background-color: v.$color-bg-dark;
   }
 }
+
+// -------------------------------------------------------------
+// 4. 스크롤 등장 (reveal)
+//    화면에 들어오면 src/js/reveal.js 가 .is-visible 을 붙인다.
+//    방향은 modifier 로 정한다 — 시작 위치만 다르고 끝은 모두 제자리.
+//      --left  왼쪽에서    --up  위에서 내려옴    --right 오른쪽에서
+// -------------------------------------------------------------
+.reveal {
+  opacity: 0;
+  transition:
+    opacity v.$reveal-duration v.$reveal-ease,
+    transform v.$reveal-duration v.$reveal-ease;
+
+  &--left {
+    transform: translate3d(-#{v.$reveal-shift}, 0, 0);
+  }
+
+  &--up {
+    transform: translate3d(0, -#{v.$reveal-shift}, 0);
+  }
+
+  &--right {
+    transform: translate3d(v.$reveal-shift, 0, 0);
+  }
+
+  // 도착 상태 — 방향과 상관없이 제자리로
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  // 모션 최소화 설정이면 움직임 없이 바로 보이게 둔다
+  @include m.reduce-motion {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

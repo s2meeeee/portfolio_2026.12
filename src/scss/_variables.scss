@@ -124,10 +124,14 @@ $band-h-pc: rem(110);
 $band-h-tablet: rem(72);
 $band-h-mo: rem(40);
 
+// intro — 모바일은 뷰포트 높이(vh)에 묶지 않고 이 값을 최소로 쓴다
+$intro-min-h-mo: rem(420);
+
 // 띠 안 콘텐츠 — 이미지는 "세로" 기준으로 맞춘다.
 // 띠 높이 대비 몇 % 를 쓸지만 정하면 가로는 비율대로 따라온다.
 $marquee-img-h: 70%;
 $marquee-gap: $sp-5; // 아이템 좌우 간격(한쪽)
+$marquee-line-w: 2px; // --lotte 띠 위아래 선
 $marquee-duration-pc: 30s;
 $marquee-duration-mo: 15s; // 트랙이 짧아지므로 체감 속도를 맞춘다
 
@@ -146,7 +150,7 @@ $bp-tablet: 768px;
 // -------------------------------------------------------------
 // 8. 기타
 // -------------------------------------------------------------
-$radius-sm: 5px; // 스킬 아이콘
+$radius-sm: 8px; // 스킬 아이콘
 $radius-pill: 50px; // GNB 알약
 $shadow-icon: 2px 3px 4px rgba(c.$black, 0.25);
 
@@ -155,3 +159,9 @@ $z-overlay: 50;
 
 $transition-base: 0.3s ease;
 $transition-fast: 0.2s ease-out; // nav 숨김처럼 즉각 반응이 필요한 곳
+
+// 스크롤 등장 애니메이션 (.reveal)
+$reveal-duration: 0.8s;
+$reveal-ease: cubic-bezier(0.22, 1, 0.36, 1); // 빠르게 출발해 부드럽게 멈춤
+$reveal-shift: rem(60); // 시작 지점이 제자리에서 얼마나 떨어져 있는지
+$reveal-threshold: 0.2; // 요소의 몇 %가 보이면 시작할지 (reveal.js 와 함께 고칠 것)

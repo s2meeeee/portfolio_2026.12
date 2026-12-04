@@ -5,3 +5,4 @@ import "./scss/style.scss";
 // import './js/marquee.js';
 import "./js/intro_ascii.js";
 import "./js/nav.js";
+import "./js/reveal.js";

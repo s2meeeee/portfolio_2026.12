@@ -1,0 +1,117 @@
+// =============================================================
+// PROJECT
+// 프로젝트 하나 = 가운데 정렬 도입부(번호 + 설명) + 화면 전체폭 비주얼 띠.
+// 비주얼은 배경 이미지 위에 반투명 카드(.project-card)가 올라가고,
+// 카드 위치만 01 왼쪽 / 02 가운데 / 03 오른쪽으로 다르다.
+//
+// 문서 순서: .section-head → 띠 → item → 띠 → item → 띠 → item
+// =============================================================
+@use "../variables" as v;
+@use "../mixins" as m;
+
+.project {
+  // .reveal--left / --right 가 제자리에서 60px 벗어난 상태로 시작한다.
+  // 그대로 두면 화면 밖으로 밀려 가로 스크롤이 생긴다.
+  // clip 은 hidden 과 달리 스크롤 컨테이너를 만들지 않아
+  // 안쪽 position: sticky 를 깨지 않는다.
+  overflow-x: hidden; // 폴백 (Safari 15 이하)
+  overflow-x: clip;
+
+  // 섹션 제목 ↔ 첫 번째 띠
+  > .section-head {
+    margin-bottom: v.$sp-10;
+  }
+
+  // -----------------------------------------------------------
+  // 프로젝트 하나 — 띠 바로 아래에서 시작한다
+  // -----------------------------------------------------------
+  &__item {
+    padding-block: v.$sp-11;
+
+    @include m.tablet {
+      padding-block: v.$sp-10;
+    }
+
+    @include m.mobile {
+      padding-block: v.$sp-9;
+    }
+  }
+
+  // 번호 + 설명 — 가운데 정렬
+  &__intro {
+    @include m.inner(v.$layout-max);
+
+    text-align: center;
+  }
+
+  &__desc {
+    max-width: v.rem(600); // 시안 600 — 가운데 정렬 글은 길면 읽기 힘들다
+    margin-top: v.$sp-8;
+    margin-inline: auto;
+  }
+
+  // -----------------------------------------------------------
+  // 비주얼 띠 — 배경 이미지 위에 카드를 올린다
+  // 카드는 flex 아이템이라 align-items: stretch 로 띠 높이를 채운다
+  // -----------------------------------------------------------
+  &__visual {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    max-width: v.$layout-max; // 시안 비주얼 띠는 1440 — 띠(marquee)만 전체폭이다
+    min-height: v.rem(800);
+    margin-top: v.$sp-7;
+    margin-inline: auto;
+
+    @include m.tablet {
+      min-height: v.rem(560);
+    }
+
+    @include m.mobile {
+      min-height: 0; // 카드 내용이 높이를 정하게 둔다
+      padding: v.$sp-7 v.$gutter-mo;
+      margin-top: v.$sp-5;
+    }
+  }
+
+  // 흐름에서 빼서 띠 전체를 덮는다 — 높이는 카드가 정한다
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // -----------------------------------------------------------
+  // 카드 위치 — 가로 위치와 글 정렬을 함께 바꾼다
+  // .project-card 자체가 아니라 섹션이 "어디에 놓을지"를 정하므로
+  // modifier 는 item 에 둔다
+  // -----------------------------------------------------------
+  &__item--center &__visual {
+    justify-content: center;
+  }
+
+  &__item--right &__visual {
+    justify-content: flex-end;
+  }
+
+  &__item--center .project-card {
+    align-items: center;
+    text-align: center;
+  }
+
+  &__item--right .project-card {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  // 모바일에서는 카드가 가로를 다 쓰므로 가운데/오른쪽 정렬을 되돌린다
+  // (위 modifier 들과 특이도가 같아, 반드시 뒤에 와야 이긴다)
+  @include m.mobile {
+    .project-card {
+      align-items: stretch;
+      text-align: left;
+    }
+  }
+}
