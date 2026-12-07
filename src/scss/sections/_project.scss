@@ -10,8 +10,8 @@
 @use "../mixins" as m;
 
 .project {
-  // .reveal--left / --right 가 제자리에서 60px 벗어난 상태로 시작한다.
-  // 그대로 두면 화면 밖으로 밀려 가로 스크롤이 생긴다.
+  // 안전장치 — 지금은 .reveal 이 전부 __visual 안에 있어 거기서 잘리지만,
+  // 나중에 섹션 다른 곳에 .reveal 을 붙여도 가로 스크롤이 생기지 않게 둔다.
   // clip 은 hidden 과 달리 스크롤 컨테이너를 만들지 않아
   // 안쪽 position: sticky 를 깨지 않는다.
   overflow-x: hidden; // 폴백 (Safari 15 이하)
@@ -58,6 +58,7 @@
     position: relative;
     display: flex;
     align-items: stretch;
+    overflow: hidden; // 카드(.reveal)가 띠 모서리 안쪽에서 밀려 나오게 한다
     max-width: v.$layout-max; // 시안 비주얼 띠는 1440 — 띠(marquee)만 전체폭이다
     min-height: v.rem(800);
     margin-top: v.$sp-7;

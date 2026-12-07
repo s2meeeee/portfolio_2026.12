@@ -1,0 +1,110 @@
+// =============================================================
+// DESIGN
+// 구겨진 종이 배경 위에 작업물 7장을 모자이크로 올린다.
+// 맨 아래 OLED 띠는 섹션 끝에 붙는다 (시안 Frame 13).
+//
+// 그리드는 시안 Group 18(1340 x 1404, 간격 40)을 12칼럼으로 옮긴 것.
+//   marshall 7 / marketb 5 · one 4 / lotte 8 · dream 4 / penguin 4 / paw 4
+// =============================================================
+@use "../variables" as v;
+@use "../mixins" as m;
+
+.design {
+  background-image: url("../../img/design/design_bg.jpg");
+  background-position: center;
+  background-size: cover;
+
+  // 아래 OLED 띠가 섹션 끝에 붙어야 하므로 .section 의 아래 여백을 지운다
+  padding-bottom: 0;
+
+  &__desc {
+    max-width: v.rem(700);
+    margin-top: v.$sp-8;
+    margin-inline: auto;
+  }
+
+  // -----------------------------------------------------------
+  // 작업물 그리드
+  // 행 높이는 시안 비율(400 / 354 / 182 / 350)을 내용 폭 1280 에 맞춰 줄인 값.
+  // lotte 는 2~3행, dream 은 3~4행을 걸친다.
+  // -----------------------------------------------------------
+  &__grid {
+    @include m.inner(v.$layout-max);
+
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: v.rem(380) v.rem(340) v.rem(175) v.rem(335);
+    grid-template-areas:
+      "mar mar mar mar mar mar mar mkb mkb mkb mkb mkb"
+      "one one one one lot lot lot lot lot lot lot lot"
+      "drm drm drm drm lot lot lot lot lot lot lot lot"
+      "drm drm drm drm pen pen pen pen paw paw paw paw";
+    gap: v.$sp-7; // 시안 40
+    margin-top: v.$sp-7;
+    margin-bottom: v.$sp-10;
+
+    // 태블릿 — 6칼럼으로 접는다. 12칼럼을 유지하면 칸보다 간격이 넓어진다
+    @include m.tablet {
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: v.rem(300) v.rem(270) v.rem(140) v.rem(265);
+      grid-template-areas:
+        "mar mar mar mar mkb mkb"
+        "one one lot lot lot lot"
+        "drm drm lot lot lot lot"
+        "drm drm pen pen paw paw";
+      gap: v.$sp-5;
+    }
+
+    // 모바일 — flex 로 바꾸면 위 grid 설정이 통째로 무시된다
+    @include m.mobile {
+      display: flex;
+      flex-direction: column;
+      gap: v.$sp-5;
+      margin-bottom: v.$sp-9;
+    }
+  }
+
+  &__item {
+    overflow: hidden;
+    border-radius: 20px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; // 칸 비율과 사진 비율이 달라도 꽉 채운다
+
+      @include m.mobile {
+        height: auto; // 모바일은 원본 비율 그대로
+      }
+    }
+  }
+
+  // 칸 배치 — 이름은 위 grid-template-areas 와 짝이다
+  &__item--marshall {
+    grid-area: mar;
+  }
+
+  &__item--marketb {
+    grid-area: mkb;
+  }
+
+  &__item--one {
+    grid-area: one;
+  }
+
+  &__item--lotte {
+    grid-area: lot;
+  }
+
+  &__item--dream {
+    grid-area: drm;
+  }
+
+  &__item--penguin {
+    grid-area: pen;
+  }
+
+  &__item--paw {
+    grid-area: paw;
+  }
+}
