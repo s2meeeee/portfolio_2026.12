@@ -6,3 +6,4 @@ import "./scss/style.scss";
 import "./js/intro_ascii.js";
 import "./js/nav.js";
 import "./js/reveal.js";
+import "./js/design_detail.js";

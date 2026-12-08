@@ -156,6 +156,14 @@ $shadow-icon: 2px 3px 4px rgba(c.$black, 0.25);
 
 $z-header: 100;
 $z-overlay: 50;
+$z-nav-toggle: 110; // 모바일 메뉴 오버레이(= $z-header) 보다 위
+
+// nav — 모바일 햄버거 버튼
+$nav-toggle-size: rem(44); // 터치 타겟 최소 크기 (WCAG 2.5.5)
+$nav-toggle-pad: rem(10); // 44 - 10*2 = 24 → 줄 폭
+$nav-toggle-offset: rem(14); // 14 + 10 = 24 → 콘텐츠 좌우 여백($gutter-mo)과 맞춤
+$nav-bar-w: 2px; // 줄 두께 — 얇은 선이라 rem 으로 키우지 않는다
+$nav-bar-gap: rem(7); // 가운데 줄 기준 위/아래 줄 거리
 
 $transition-base: 0.3s ease;
 $transition-fast: 0.2s ease-out; // nav 숨김처럼 즉각 반응이 필요한 곳

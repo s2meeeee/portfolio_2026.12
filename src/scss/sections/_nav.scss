@@ -1,17 +1,20 @@
 // =============================================================
 // NAV
-// 인트로 다음에 놓이고, 상단에 닿으면 sticky 로 고정된다.
-// 위로 스크롤하면 숨고 아래로 내리면 다시 나타난다 (토글은 src/js/nav.js).
 //
-// 주의: --hidden 의 translateY(-100%) 는 "흐름상 위치" 기준으로 올라간다.
-//       nav 가 아직 상단에 붙기 전에 붙이면 intro 영역을 파고들기 때문에,
-//       JS 쪽에서 stuck 상태일 때만 클래스를 붙인다.
+// PC / 태블릿 : 인트로 다음에 놓이는 바. 상단에 닿으면 sticky 로 고정되고
+//               스크롤을 내리면 숨고 올리면 다시 나타난다 (src/js/nav.js).
+// 모바일      : 바를 없애고 왼쪽 상단 햄버거 버튼으로 대체한다.
+//               버튼을 누르면 같은 .nav__container 가 전체화면 오버레이가 된다.
+//               (링크를 두 벌 만들지 않고 .nav__list 하나를 재사용한다)
 // =============================================================
 
 @use "../variables" as v;
 @use "../mixins" as m;
 
 .nav {
+  // -----------------------------------------------------------
+  // 1. 바 — PC / 태블릿
+  // -----------------------------------------------------------
   &__container {
     position: sticky;
     top: 0;
@@ -21,8 +24,12 @@
     background-color: v.$color-bg; // 아래 콘텐츠가 비쳐 보이지 않게
     transition: transform v.$transition-fast;
     will-change: transform; // 미리 레이어로 올려서 첫 프레임에 바로 움직이게
+  }
 
-    &--hidden {
+  // 스크롤 숨김 — 바 형태일 때만 적용한다.
+  // 모바일 오버레이에 이 transform 이 걸리면 화면 밖으로 날아가 버린다.
+  &__container--hidden {
+    @media (min-width: v.$bp-tablet) {
       transform: translateY(-100%);
     }
   }
@@ -37,4 +44,119 @@
 
   // 링크 모양은 공용 컴포넌트 .pill 이 담당한다.
   // 활성 상태는 .pill--active
+
+  // -----------------------------------------------------------
+  // 2. 햄버거 버튼 — 모바일에서만 보인다
+  // -----------------------------------------------------------
+  &__toggle {
+    display: none;
+
+    @include m.mobile {
+      position: fixed;
+      top: v.$nav-toggle-offset;
+      left: v.$nav-toggle-offset;
+      z-index: v.$z-nav-toggle; // 오버레이 위에 떠 있어야 닫을 수 있다
+      display: flex;
+      align-items: center; // 가운데 줄을 44px 박스 정중앙에
+      width: v.$nav-toggle-size;
+      height: v.$nav-toggle-size;
+      padding: v.$nav-toggle-pad;
+      color: v.$color-bg-dark;
+      border-radius: v.$radius-sm;
+    }
+  }
+
+  // 줄 3개 = 요소 자신(가운데) + ::before(위) + ::after(아래)
+  &__bars {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: v.$nav-bar-w;
+    background-color: currentColor;
+    transition: background-color v.$transition-fast;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: inherit; // 가운데 줄과 같은 두께
+      background-color: currentColor;
+      transition: transform v.$transition-fast;
+    }
+
+    &::before {
+      top: -#{v.$nav-bar-gap};
+    }
+
+    &::after {
+      top: v.$nav-bar-gap;
+    }
+
+    @include m.reduce-motion {
+      transition: none;
+
+      &::before,
+      &::after {
+        transition: none;
+      }
+    }
+  }
+
+  // 열린 상태 → X.
+  // 상태 클래스를 따로 두지 않고 aria-expanded 를 그대로 선택자로 쓴다.
+  // JS 가 속성 하나만 관리하면 되고, 접근성 속성과 화면이 어긋날 수 없다.
+  &__toggle[aria-expanded="true"] &__bars {
+    background-color: transparent; // 가운데 줄은 사라진다
+
+    &::before {
+      transform: translateY(v.$nav-bar-gap) rotate(45deg);
+    }
+
+    &::after {
+      transform: translateY(-#{v.$nav-bar-gap}) rotate(-45deg);
+    }
+  }
+
+  // -----------------------------------------------------------
+  // 3. 모바일 — 전체화면 오버레이
+  // -----------------------------------------------------------
+  @include m.mobile {
+    &__container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh; // 폴백 (dvh 미지원)
+      height: 100dvh; // 주소창이 접힌 만큼까지 꽉 채운다
+      padding: v.$gutter-mo;
+      opacity: 0;
+      visibility: hidden; // 닫혀 있을 때 Tab 순서·스크린리더에서 빠진다
+      transition:
+        opacity v.$transition-base,
+        visibility v.$transition-base;
+
+      &--open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      @include m.reduce-motion {
+        transition: none;
+      }
+    }
+
+    &__list {
+      flex-direction: column;
+      gap: v.$sp-5;
+    }
+
+    // .pill 보다 뒤에서 선언되므로(style.scss 순서) 같은 특이도로 이긴다
+    &__link {
+      min-width: v.rem(180);
+      min-height: v.rem(48); // 손가락으로 누를 크기
+      font-size: v.$fs-sm;
+    }
+  }
 }

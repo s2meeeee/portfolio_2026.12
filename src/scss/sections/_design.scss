@@ -4,7 +4,8 @@
 // 맨 아래 OLED 띠는 섹션 끝에 붙는다 (시안 Frame 13).
 //
 // 그리드는 시안 Group 18(1340 x 1404, 간격 40)을 12칼럼으로 옮긴 것.
-//   marshall 7 / marketb 5 · one 4 / lotte 8 · dream 4 / penguin 4 / paw 4
+//   marshall 7 / dream 5 · one 4 / lotte 8 · marketb 4 / penguin 4 / paw 4
+//   (가로형 dream 은 넓고 짧은 칸, 세로형 marketb 는 좁고 긴 칸)
 // =============================================================
 @use "../variables" as v;
 @use "../mixins" as m;
@@ -35,10 +36,10 @@
     grid-template-columns: repeat(12, 1fr);
     grid-template-rows: v.rem(380) v.rem(340) v.rem(175) v.rem(335);
     grid-template-areas:
-      "mar mar mar mar mar mar mar mkb mkb mkb mkb mkb"
+      "mar mar mar mar mar mar mar drm drm drm drm drm"
       "one one one one lot lot lot lot lot lot lot lot"
-      "drm drm drm drm lot lot lot lot lot lot lot lot"
-      "drm drm drm drm pen pen pen pen paw paw paw paw";
+      "mkb mkb mkb mkb lot lot lot lot lot lot lot lot"
+      "mkb mkb mkb mkb pen pen pen pen paw paw paw paw";
     gap: v.$sp-7; // 시안 40
     margin-top: v.$sp-7;
     margin-bottom: v.$sp-10;
@@ -48,10 +49,10 @@
       grid-template-columns: repeat(6, 1fr);
       grid-template-rows: v.rem(300) v.rem(270) v.rem(140) v.rem(265);
       grid-template-areas:
-        "mar mar mar mar mkb mkb"
+        "mar mar mar mar drm drm"
         "one one lot lot lot lot"
-        "drm drm lot lot lot lot"
-        "drm drm pen pen paw paw";
+        "mkb mkb lot lot lot lot"
+        "mkb mkb pen pen paw paw";
       gap: v.$sp-5;
     }
 
@@ -79,13 +80,40 @@
     }
   }
 
+  // 상세 모달을 여는 버튼 — 칸을 꽉 채운다.
+  // 페이지 이동이 아니라 같은 화면에서 모달을 여는 동작이므로 <a> 가 아니라 <button>.
+  &__open {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    @include m.mobile {
+      height: auto; // 모바일은 원본 비율 그대로
+    }
+
+    img {
+      transition: transform v.$transition-base;
+    }
+
+    &:hover img,
+    &:focus-visible img {
+      transform: scale(1.04); // 누를 수 있다는 신호
+    }
+
+    @include m.reduce-motion {
+      img {
+        transition: none;
+        transform: none;
+      }
+    }
+  }
+
   // 칸 배치 — 이름은 위 grid-template-areas 와 짝이다
   &__item--marshall {
     grid-area: mar;
   }
-
-  &__item--marketb {
-    grid-area: mkb;
+  &__item--dream {
+    grid-area: drm;
   }
 
   &__item--one {
@@ -96,8 +124,8 @@
     grid-area: lot;
   }
 
-  &__item--dream {
-    grid-area: drm;
+  &__item--marketb {
+    grid-area: mkb;
   }
 
   &__item--penguin {
@@ -106,5 +134,86 @@
 
   &__item--paw {
     grid-area: paw;
+  }
+}
+
+// =============================================================
+// DESIGN DETAIL — 작업물 상세 이미지를 띄우는 모달
+//
+// <dialog> + showModal() 을 쓴다. 포커스 트랩, Esc 로 닫기,
+// 뒤 배경 비활성화를 브라우저가 전부 처리해 주므로 JS 가 거의 없다.
+// 뒤 배경 스크롤 잠금만 _common.scss 의 html:has(dialog[open]) 가 맡는다.
+//
+// 상세 이미지는 세로로 아주 긴 한 장이라 모달 자체가 스크롤 컨테이너다.
+// =============================================================
+.design-detail {
+  // <dialog> 기본 스타일(테두리, 패딩, 좁은 max-width) 을 걷어낸다
+  width: calc(100% - #{v.$sp-8}); // 좌우 24px 씩 숨 쉴 틈
+  max-width: v.rem(1200); // 상세 이미지 원본이 1920 → 축소해도 읽히는 폭
+  max-height: 90dvh;
+  padding: 0;
+  overflow-y: auto; // 긴 이미지를 여기서 스크롤
+  border: 0;
+  border-radius: v.$radius-sm;
+  background-color: v.$color-bg;
+
+  @include m.mobile {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0; // dialog 기본 margin: auto 제거 → 화면에 꽉 차게
+    border-radius: 0;
+  }
+
+  &::backdrop {
+    background-color: v.$color-backdrop;
+  }
+
+  // 닫기 줄 — 이미지를 한참 내려도 따라온다
+  &__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    padding: v.$sp-2;
+    background-color: v.$color-bg;
+  }
+
+  &__close {
+    position: relative;
+    width: v.$nav-toggle-size; // 햄버거와 같은 44px 터치 타겟
+    height: v.$nav-toggle-size;
+    color: v.$color-text;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: v.rem(22);
+      height: v.$nav-bar-w;
+      background-color: currentColor;
+    }
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+  }
+
+  // 작업물별 상세 한 장. 보여줄 것만 hidden 을 떼고 나머지는 남겨 둔다.
+  // hidden(=display:none) + loading="lazy" 조합이라
+  // 열지 않은 상세는 아예 내려받지 않는다 (전체 41MB 를 한 번에 받지 않게).
+  &__page {
+    img {
+      width: 100%;
+      height: auto;
+    }
   }
 }

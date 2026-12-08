@@ -46,6 +46,7 @@ $color-border: $gray-500; // GNB 알약 테두리
 
 // 오버레이
 $color-overlay: rgba($black, 0.6); // 프로젝트 카드 텍스트 영역
+$color-backdrop: rgba($black, 0.8); // 상세 모달 뒤 배경 (dialog::backdrop)
 
 // 프로젝트 카드 좌우 그라데이션 기둥 (시안 2:104 / 2:105)
 $color-column-left: linear-gradient(180deg, #d4d2d3 0%, #e4e4e4 100%);

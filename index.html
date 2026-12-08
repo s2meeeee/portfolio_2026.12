@@ -53,6 +53,12 @@
 
 
     <!-- ===== 02. nav ===== -->
+
+    <!-- ===== 02. nav ===== -->
+    <button class="nav__toggle" type="button" id="navToggle" aria-controls="nav" aria-expanded="false"
+      aria-label="메뉴 열기">
+      <span class="nav__bars" aria-hidden="true"></span>
+    </button>
     <nav class="nav__container" id="nav">
       <ul class="nav__list">
         <li class="nav__item"><a class="nav__link pill" href="#intro">intro</a></li>
@@ -337,25 +343,40 @@
            칸 위치는 _design.scss 의 grid-template-areas 가 정한다. -->
       <ul class="design__grid">
         <li class="design__item design__item--marshall">
-          <img src="./src/img/design/design_marshall.jpg" alt="Marshall 헤드폰 브랜드 사이트 디자인" loading="lazy">
-        </li>
-        <li class="design__item design__item--marketb">
-          <img src="./src/img/design/design_dream.jpg" alt="Market-B 신선식품 쇼핑몰 디자인" loading="lazy">
-        </li>
-        <li class="design__item design__item--one">
-          <img src="./src/img/design/design_one.jpg" alt="원치과의원 홈페이지 디자인" loading="lazy">
-        </li>
-        <li class="design__item design__item--lotte">
-          <img src="./src/img/design/design_lotte.jpg" alt="롯데홈쇼핑 모바일 이벤트 페이지 디자인" loading="lazy">
+          <button class="design__open" type="button" data-detail="marshall" aria-label="Marshall 사이트 디자인 상세 보기">
+            <img src="./src/img/design/design_marshall.jpg" alt="Marshall 사이트 디자인" loading="lazy">
+          </button>
         </li>
         <li class="design__item design__item--dream">
-          <img src="./src/img/design//design_market-b.jpg" alt="가구 인테리어 쇼핑몰 디자인" loading="lazy">
+          <button class="design__open" type="button" data-detail="dream" aria-label="드림플랫폼 컨텐츠 디자인 상세 보기">
+            <img src="./src/img/design/design_dream.jpg" alt="해외수입사이트 컨텐츠 디자인" loading="lazy">
+          </button>
+        </li>
+        <li class="design__item design__item--one">
+          <button class="design__open" type="button" data-detail="one" aria-label="원치과의원 홈페이지 디자인 상세 보기">
+            <img src="./src/img/design/design_one.jpg" alt="원치과의원 홈페이지 디자인" loading="lazy">
+          </button>
+        </li>
+        <li class="design__item design__item--lotte">
+          <button class="design__open" type="button" data-detail="lotte" aria-label="롯데홈쇼핑 이벤트 페이지 디자인 상세 보기">
+            <img src="./src/img/design/design_lotte.jpg" alt="롯데홈쇼핑 이벤트 페이지 디자인" loading="lazy">
+          </button>
+        </li>
+
+        <li class="design__item design__item--marketb">
+          <button class="design__open" type="button" data-detail="marketb" aria-label="Market-B 쇼핑몰 디자인 상세 보기">
+            <img src="./src/img/design/design_market-b.jpg" alt="Market-B 쇼핑몰 디자인" loading="lazy">
+          </button>
         </li>
         <li class="design__item design__item--penguin">
-          <img src="./src/img/design/design_penguin.jpg" alt="페이지 레이아웃 모음 디자인" loading="lazy">
+          <button class="design__open" type="button" data-detail="penguin" aria-label="상품 상세페이지 디자인 상세 보기">
+            <img src="./src/img/design/design_penguin.jpg" alt="상품 상세페이지 모음 디자인" loading="lazy">
+          </button>
         </li>
         <li class="design__item design__item--paw">
-          <img src="./src/img/design/design_pawinhand.jpg" alt="유기동물 입양 캠페인 사이트 디자인" loading="lazy">
+          <button class="design__open" type="button" data-detail="paw" aria-label="포인핸드 캠페인 사이트 디자인 상세 보기">
+            <img src="./src/img/design/design_pawinhand.jpg" alt="포인핸드 캠페인 사이트 디자인" loading="lazy">
+          </button>
         </li>
       </ul>
 
@@ -378,6 +399,58 @@
 
         </ul>
       </div>
+
+      <!-- 작업물 상세 — .design__open 이 열고 src/js/design_detail.js 가 제어한다.
+           hidden 이 붙은 상세는 내려받지 않는다 (loading="lazy" 와 한 쌍) -->
+      <dialog class="design-detail" id="designDetail" aria-label="작업물 상세 보기">
+        <div class="design-detail__head">
+          <button class="design-detail__close" type="button" aria-label="닫기"></button>
+        </div>
+
+        <div class="design-detail__page" data-detail="marshall" hidden>
+          <picture>
+            <source media="(max-width: 767px)" srcset="./src/img/design/marshall_m.jpg">
+            <img src="./src/img/design/marshall_d.jpg" alt="Marshall 브랜드 사이트 전체 디자인" loading="lazy">
+          </picture>
+        </div>
+
+        <div class="design-detail__page" data-detail="dream" hidden>
+          <picture>
+            <source media="(max-width: 767px)" srcset="./src/img/design/dream_m.jpg">
+            <img src="./src/img/design/dream_d.jpg" alt="가구 인테리어 쇼핑몰 전체 디자인" loading="lazy">
+          </picture>
+        </div>
+
+        <div class="design-detail__page" data-detail="one" hidden>
+          <picture>
+            <source media="(max-width: 767px)" srcset="./src/img/design/one_m.jpg">
+            <img src="./src/img/design/one_d.jpg" alt="원치과의원 홈페이지 전체 디자인" loading="lazy">
+          </picture>
+        </div>
+
+        <div class="design-detail__page" data-detail="marketb" hidden>
+          <picture>
+            <source media="(max-width: 767px)" srcset="./src/img/design/marketB_m.jpg">
+            <img src="./src/img/design/marketB_d.jpg" alt="Market-B 쇼핑몰 전체 디자인" loading="lazy">
+          </picture>
+        </div>
+
+
+        <div class="design-detail__page" data-detail="paw" hidden>
+          <picture>
+            <source media="(max-width: 767px)" srcset="./src/img/design/pawinhand_m.jpg">
+            <img src="./src/img/design/pawinhand_d.jpg" alt="유기동물 입양 캠페인 사이트 전체 디자인" loading="lazy">
+          </picture>
+        </div>
+        <div class="design-detail__page" data-detail="paw" hidden>
+          <picture>
+            <source media="(max-width: 767px)" srcset="./src/img/design/lotte">
+            <img src="./src/img/design/lotte_d.jpg" alt="유기동물 입양 캠페인 사이트 전체 디자인" loading="lazy">
+          </picture>
+        </div>
+
+
+      </dialog>
     </section>
 
   </main>
