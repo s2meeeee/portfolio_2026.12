@@ -11,7 +11,9 @@
 @use "../mixins" as m;
 
 .design {
-  background-image: url("../../img/design/design_bg.jpg");
+  // 주의: Sass 는 url() 경로를 다시 계산하지 않는다.
+  // 파셜이 아니라 진입 파일(src/scss/style.scss) 기준으로 써야 한다 → ".." 한 번.
+  background-image: url("../img/design/design_bg.jpg");
   background-position: center;
   background-size: cover;
 

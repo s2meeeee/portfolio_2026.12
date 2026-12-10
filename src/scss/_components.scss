@@ -313,6 +313,13 @@
     display: block;
     width: v.rem(38);
     height: v.rem(38);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; // 원본 76x76 (= 38 의 2배, 레티나 대응)
+    }
+
     transition:
       transform v.$transition-base,
       opacity v.$transition-base;

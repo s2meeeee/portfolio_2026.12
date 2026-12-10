@@ -1,0 +1,39 @@
+// =============================================================
+// FOOTER
+// 검정 한 덩어리 — "thank you." + SNS 아이콘 3개 + copyright
+//
+// 배경·글자색은 공용 .section--dark 가, 상하 여백은 .section 이,
+// "thank you." 크기는 .t-display(240 / 100 / 60) 가 맡는다.
+// =============================================================
+
+@use "../variables" as v;
+@use "../mixins" as m;
+
+.footer {
+  text-align: center;
+
+  &__inner {
+    @include m.inner(v.$layout-max);
+  }
+
+  &__sns {
+    margin-top: v.$sp-10;
+
+    @include m.mobile {
+      margin-top: v.$sp-8;
+    }
+  }
+
+  // __inner 바깥(아래)에 놓이므로 좌우 여백은 같은 inner 로 직접 잡는다
+  &__copy {
+    @include m.inner(v.$layout-max);
+    margin-top: v.$sp-8;
+    font-size: v.$fs-sm;
+    color: v.$color-text-on-dark; // #d4d4d4 — 검정 위 대비 14.17:1 → AA 통과
+
+    @include m.mobile {
+      margin-top: v.$sp-5;
+      font-size: v.$fs-xs;
+    }
+  }
+}
