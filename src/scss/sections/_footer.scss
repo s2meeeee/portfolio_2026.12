@@ -26,9 +26,10 @@
 
   // __inner 바깥(아래)에 놓이므로 좌우 여백은 같은 inner 로 직접 잡는다
   &__copy {
+    position: absolute;
     @include m.inner(v.$layout-max);
-    margin-top: v.$sp-8;
-    font-size: v.$fs-sm;
+    margin-top: v.$sp-9;
+    font-size: v.$fs-xs;
     color: v.$color-text-on-dark; // #d4d4d4 — 검정 위 대비 14.17:1 → AA 통과
 
     @include m.mobile {

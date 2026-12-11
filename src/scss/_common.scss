@@ -49,8 +49,15 @@
 .t-display {
   @include m.display(v.$fs-display);
 
+  // 태블릿 — 시안이 "화면 폭을 거의 채우는" 크기(1024 에서 180px)로 그려져 있다.
+  // 고정값 하나로는 768 과 1024 를 같이 만족할 수 없어 폭에 따라 늘린다.
+  //   17.5vw → 1024 에서 179(시안값) / 768 에서 134 → 최소 140 으로 받친다
   @include m.tablet {
-    font-size: v.$fs-title;
+    font-size: clamp(
+      #{v.$fs-display-tablet-min},
+      17.5vw,
+      #{v.$fs-display-tablet}
+    );
   }
   @include m.mobile {
     font-size: v.$fs-display-mo;

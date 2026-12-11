@@ -15,6 +15,12 @@
   @media (max-width: #{v.$bp-tablet - 1px}) { @content; } // 767 이하
 }
 
+// 좁은 PC 구간만 (1200 ~ 1399)
+// PC 레이아웃은 쓰되 폭이 시안(1440)보다 좁아 열을 조여야 하는 구간
+@mixin pc-narrow {
+  @media (min-width: v.$bp-pc) and (max-width: #{v.$bp-pc-wide - 1px}) { @content; }
+}
+
 // 태블릿 구간만 (768 ~ 1199)
 @mixin tablet-only {
   @media (min-width: v.$bp-tablet) and (max-width: #{v.$bp-pc - 1px}) { @content; }

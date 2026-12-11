@@ -303,31 +303,69 @@
 }
 
 // -------------------------------------------------------------
-// 7. SNS 리스트 (footer)
-//    시안 2:232~2:234 — 38 x 38, 간격 30
+// 7. 연락처 리스트 (footer)
+//    픽토그램 + 텍스트 한 줄짜리 항목 3개 (메일 / 전화 / 카카오 ID)
+//
+//    PC   — 한 줄에 가로로 나란히
+//    태블릿 이하 — 세로로 쌓는다.
+//      태블릿 768 에서 쓸 수 있는 폭은 768 - 40*2 = 688px 인데
+//      세 항목을 가로로 두면 약 700px 이 필요해 줄바꿈이 생긴다.
 // -------------------------------------------------------------
 .sns-list {
-  @include m.flex(center, center, row, v.$sp-6);
+  @include m.flex(center, center, row, v.$sp-6); // 가로 간격 32
+  flex-wrap: wrap; // 폰트가 다르게 잡혀 폭이 늘어나도 가로로 넘치지 않게
+
+  // 태블릿(768~1199) — 시안대로 가로 한 줄.
+  // 시안(1024)은 항목 사이를 55 쯤 띄웠는데, 같은 값을 768 에 쓰면 넘친다.
+  //   항목 폭의 합 659 + 55*2 = 769 > 688(768에서 쓸 수 있는 폭)
+  // 그래서 간격을 고정하지 않고, 줄의 최대 폭만 시안값(770)으로 묶고
+  // space-between 으로 남는 자리를 나눈다.
+  //   1024 → 간격 55 (시안과 같음) / 768 → 간격 14 (넘치지 않음)
+  @include m.tablet-only {
+    justify-content: space-between;
+    gap: v.$sp-3;
+    width: 100%;
+    max-width: v.$contact-row-max;
+    margin-inline: auto;
+  }
+
+  // 모바일 — 세로로 쌓는다.
+  // 항목마다 가운데 정렬하지 않고 왼쪽 끝을 맞춘다.
+  // (아이콘 x 위치가 들쭉날쭉하면 줄이 어긋나 보인다)
+  // 덩어리 자체는 fit-content + auto 마진으로 가운데에 둔다.
+  @include m.mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: v.$sp-4; // 세로 간격 16
+    width: fit-content;
+    margin-inline: auto;
+  }
 
   &__link {
-    display: block;
-    width: v.rem(38);
-    height: v.rem(38);
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain; // 원본 76x76 (= 38 의 2배, 레티나 대응)
-    }
-
-    transition:
-      transform v.$transition-base,
-      opacity v.$transition-base;
+    @include m.flex(flex-start, center, row, v.$sp-3); // 아이콘-글자 간격 12 (시안 11)
+    min-height: v.$touch-min; // 44 — 손가락으로 누를 수 있는 최소 높이
+    font-size: v.$fs-sm;
+    color: v.$color-text-invert;
+    transition: opacity v.$transition-base;
 
     &:hover,
     &:focus-visible {
-      transform: translateY(-4px);
-      opacity: 0.8;
+      opacity: 0.7;
     }
+
+    @include m.reduce-motion {
+      transition: none;
+    }
+  }
+
+  // 픽토그램 — 32 x 22 상자에 담는다 (시안: 높이 22 고정, 가로는 비율대로).
+  // 상자 폭을 가장 넓은 봉투(32)에 맞춰 고정해야 세로로 쌓이는 모바일에서
+  // 글자 시작점이 세 줄 모두 같아진다.
+  // (클래스를 안 붙인 <img> 라 태그로 잡는다. BEM 으로 가려면 .sns-list__icon)
+  &__link img {
+    flex: 0 0 auto;
+    width: v.$contact-icon-w;
+    height: v.$contact-icon-h;
+    object-fit: contain;
   }
 }

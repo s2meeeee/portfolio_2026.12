@@ -19,9 +19,24 @@
     gap: v.$sp-10;
     align-items: start;
 
-    // 태블릿 — 사진 + 소개 2단, 세 번째 열은 아래로 내려 가로 전체를 쓴다
-    @include m.tablet {
-      grid-template-columns: v.rem(240) minmax(0, 1fr);
+    // 좁은 PC(1200~1399) — 3단은 유지하되 양옆 열과 간격을 줄여 본문 폭을 지킨다.
+    // 기존 값(300 / gap 80)이면 1200 에서 본문이 280px 밖에 안 남아 글이 뭉개진다.
+    //   1200 - 160(좌우 여백) - 480(240*2) - 80(40*2) = 480px 확보
+    @include m.pc-narrow {
+      grid-template-columns: v.rem(240) minmax(0, 1fr) v.rem(240);
+      gap: v.$sp-7;
+    }
+
+    // 태블릿(768~1199) — 시안대로 2단.
+    //   왼쪽(300) : 사진 → CERTIFICATE → WORK EXPERIENCE
+    //   오른쪽    : 이름·소개 → SKILL TOOL
+    // 시안 실측 — 사진 300x350, 열 사이 65, 줄 사이 62 → $sp-9(64) 로 통일
+    @include m.tablet-only {
+      grid-template-columns: v.rem(300) minmax(0, 1fr);
+      grid-template-areas:
+        "photo intro"
+        "cert  skills"
+        "work  skills";
       gap: v.$sp-9;
     }
 
@@ -36,6 +51,12 @@
     align-self: center;
     width: 100%;
     max-width: v.rem(300);
+
+    // 시안에서 사진 윗선과 "Seonmi Sim" 윗선이 같은 높이에 있다
+    @include m.tablet-only {
+      grid-area: photo;
+      align-self: start;
+    }
     aspect-ratio: 6 / 7; // 시안 300 x 350
     overflow: hidden;
     border-radius: v.$radius-sm;
@@ -53,14 +74,42 @@
     }
   }
 
-  // ② 소개 열
+  // ② 소개 열 / ③ 오른쪽 열
+  // 태블릿에서는 시안이 두 묶음을 쪼개 다른 열에 나눠 놓았다.
+  //   WORK EXPERIENCE 는 왼쪽으로, SKILL TOOL 은 오른쪽으로.
+  // display: contents 로 껍데기만 없애면 안쪽 블록이 바로 그리드 칸에 들어간다.
+  // (HTML 을 건드리지 않고 PC / 모바일 배치도 그대로 둘 수 있다)
   &__profile {
     @include m.flex(flex-start, stretch, column, v.$sp-9);
+
+    // 주의: 미디어쿼리는 우선순위를 올려주지 않는다.
+    //       위 display: flex 보다 "뒤에" 와야 덮어쓴다.
+    @include m.tablet-only {
+      display: contents;
+    }
+  }
+
+  // WORK EXPERIENCE — 태블릿에서는 왼쪽 열 맨 아래
+  &__profile > &__block {
+    @include m.tablet-only {
+      grid-area: work;
+    }
+  }
+
+  // CERTIFICATE — 태블릿에서는 왼쪽 열, 사진 바로 아래
+  &__side > &__block {
+    @include m.tablet-only {
+      grid-area: cert;
+    }
   }
 
   // 이름과 소개 문단은 한 덩어리로 붙여 둔다
   &__intro {
     @include m.flex(flex-start, stretch, column, v.$sp-3);
+
+    @include m.tablet-only {
+      grid-area: intro;
+    }
   }
 
   &__bio {
@@ -69,15 +118,12 @@
     }
   }
 
-  // ③ 오른쪽 열 — 태블릿에서는 가로 전체를 쓰며 2단이 된다
   &__side {
     display: grid;
     gap: v.$sp-9;
 
-    @include m.tablet {
-      grid-column: 1 / -1;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: v.$sp-10;
+    @include m.tablet-only {
+      display: contents;
     }
 
     @include m.mobile {
@@ -91,9 +137,25 @@
     @include m.flex(flex-start, stretch, column, v.$sp-3);
   }
 
-  // APPLICATION TOOL — 제목과 그룹, 그룹과 그룹 모두 같은 간격
+  // SKILL TOOL — 제목과 그룹, 그룹과 그룹 모두 같은 간격
+  // 태블릿에서는 시안대로 그룹 4개를 2 x 2 로 깐다 (열 사이 시안 59 → $sp-9)
   &__skills {
     @include m.flex(flex-start, stretch, column, v.$sp-5);
+
+    @include m.tablet-only {
+      display: grid;
+      grid-area: skills;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: v.$sp-5 v.$sp-9;
+      align-content: start;
+    }
+  }
+
+  // 태블릿에서 "SKILL TOOL" 제목은 두 열에 걸친다
+  &__skills > .t-heading {
+    @include m.tablet-only {
+      grid-column: 1 / -1;
+    }
   }
 
   &__group {
