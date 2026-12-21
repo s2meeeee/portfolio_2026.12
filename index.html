@@ -31,7 +31,7 @@
     <!-- ===== 01. Hero ===== -->
     <section class="intro" id="intro">
       <canvas class="intro__canvas" id="canvas" role="img" aria-label="portfolio"></canvas>
-      <!-- 가로 스크롤 띠 — 앞 6개가 한 벌, 뒤 6개가 같은 한 벌 (반드시 짝수) -->
+      <!-- 가로 스크롤 띠 -->
       <div class="marquee" aria-hidden="true">
         <ul class="marquee__track">
           <li class="marquee__item"><img src="./src/img/intro/intro_scroll_img.png" alt=""></li>
@@ -51,9 +51,6 @@
       </div>
     </section>
 
-
-    <!-- ===== 02. nav ===== -->
-
     <!-- ===== 02. nav ===== -->
     <button class="nav__toggle" type="button" id="navToggle" aria-controls="nav" aria-expanded="false"
       aria-label="메뉴 열기">
@@ -69,7 +66,7 @@
       </ul>
     </nav>
 
-    <!-- ===== 02. About ===== -->
+    <!-- ===== 03. About ===== -->
     <section class="about section" id="about">
       <h2 class="sr-only">About</h2>
 
@@ -88,7 +85,7 @@
               <p>안녕하세요 저는 오랜 디자인 경험으로 디자이너의 의도를 읽고, 웹 표준과 접근성을 지켜 코드로 실현시킵니다. 디자인과 개발 사이에서 소통의 간극을 줄이고, 더 효율적인 방향을
                 제안합니다.</p>
               <p>새로운 기술과 변화에 대해 흥미가 많으며, 반응형 레이아웃과 인터렉션은 물론 API연동, 다양한 라이브러리와 개발 도구, AI 활용까지 꾸준히 공부하며 작업에 적용합니다.</p>
-              <p>저의 가장 큰 장점은 꾸준함입니다. 쉽게 포기하지않고 맡에 책임을 다합니다. 그리고 저는 밝고 긍정적인 에너지로 함께 일하는 사람들과 좋은 흐름을 만들어갑니다.</p>
+              <p>저의 가장 큰 장점은 꾸준함입니다. 쉽게 포기하지않고 맡에 일에 책임을 다합니다. 저는 밝고 긍정적인 에너지로 함께 일하는 사람들과 좋은 흐름을 만들어갑니다.</p>
             </div>
           </div>
 
@@ -172,7 +169,7 @@
       </div>
     </section>
 
-    <!-- ===== 03. Project ===== -->
+    <!-- ===== 04. Project ===== -->
     <section class="project section" id="project">
       <div class="section-head">
         <h2 class="t-title">PROJECT</h2>
@@ -328,7 +325,7 @@
       </article>
     </section>
 
-    <!-- ===== 04. Design ===== -->
+    <!-- ===== 05. Design ===== -->
     <section class="design section" id="design">
       <div class="section-head">
         <h2 class="t-title">DESIGN</h2>
@@ -337,8 +334,6 @@
           브랜드의 아이덴티티와 특성을 반영하는 동시에 사용자의 접근성과 편의성을 고려한 직관적인 웹페이지를 만드는 데 중점을 두었습니다</p>
       </div>
 
-      <!-- 디자인 작업물 — 12칼럼 그리드 위에 7칸을 배치한다.
-           칸 위치는 _design.scss 의 grid-template-areas 가 정한다. -->
       <ul class="design__grid">
         <li class="design__item design__item--marshall">
           <button class="design__open" type="button" data-detail="marshall" aria-label="Marshall 사이트 디자인 상세 보기">
@@ -378,7 +373,6 @@
         </li>
       </ul>
 
-      <!-- 시안 Frame 13 아래쪽에 들어 있는 OLED 띠 -->
       <div class="marquee  marquee--oled" aria-hidden="true">
         <ul class="marquee__track">
           <li class="marquee__item"><img src="./src/img/design/lotte_logo.png" alt=""></li>
@@ -398,8 +392,6 @@
         </ul>
       </div>
 
-      <!-- 작업물 상세 — .design__open 이 열고 src/js/design_detail.js 가 제어한다.
-           hidden 이 붙은 상세는 내려받지 않는다 (loading="lazy" 와 한 쌍) -->
       <dialog class="design-detail" id="designDetail" aria-label="작업물 상세 보기">
         <div class="design-detail__head">
           <button class="design-detail__close" type="button" aria-label="닫기"></button>
@@ -455,30 +447,23 @@
 
   </main>
 
-  <!-- ===== 05. Footer ===== -->
+  <!-- ===== 06. Footer ===== -->
   <footer class="footer" id="footer">
 
-    <!-- 검정 영역 -->
     <div class="footer__main section section--dark">
       <div class="footer__inner">
         <p class="t-display">thank you.</p>
 
         <ul class="sns-list footer__sns">
           <li class="sns-list__item">
-            <a href="https://github.com/s2meeeee?tab=repositories" target="_blank" rel="noopener noreferrer"
-              class="sns-list__link"><img src="./src/img/footer/mail.png" alt="">
-              s2m9730@gmail.com
-            </a>
+            <img src="./src/img/footer/mail.png" alt="">s2m9730@gmail.com
           </li>
           <li class="sns-list__item">
-            <a href="https://velog.io/@s2meeeee/posts" target="_blank" rel="noopener noreferrer" class="sns-list__link">
-              <img src="./src/img/footer/call.png" alt="">+82 10-5311-5234
-            </a>
+            <img src="./src/img/footer/call.png" alt="">+82 10-5311-5234
           </li>
           <li class="sns-list__item">
-            <a class="sns-list__link">
-              <img src="./src/img/footer/kakao.png" alt="">kakao ID : tjsal1699@hanmail.net
-            </a>
+
+            <img src="./src/img/footer/kakao.png" alt="">kakao ID : tjsal1699@hanmail.net
           </li>
         </ul>
       </div>

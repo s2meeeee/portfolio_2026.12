@@ -23,6 +23,16 @@
       margin-top: v.$sp-8;
     }
   }
+  .sns-list {
+    &__item {
+      @include m.flex(
+        flex-start,
+        center,
+        row,
+        v.$sp-3
+      ); // 아이콘-글자 간격 12 (시안 11)
+    }
+  }
 
   // __inner 바깥(아래)에 놓이므로 좌우 여백은 같은 inner 로 직접 잡는다
   &__copy {
