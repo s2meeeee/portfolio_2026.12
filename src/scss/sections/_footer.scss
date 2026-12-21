@@ -1,9 +1,10 @@
 // =============================================================
 // FOOTER
-// 검정 한 덩어리 — "thank you." + SNS 아이콘 3개 + copyright
+// 검정 한 덩어리 — "thank you." + 연락처 3개(메일·전화·카카오 ID) + copyright
 //
 // 배경·글자색은 공용 .section--dark 가, 상하 여백은 .section 이,
-// "thank you." 크기는 .t-display(240 / 100 / 60) 가 맡는다.
+// "thank you." 크기는 .t-display 가 맡는다.
+//   PC 240 / 태블릿 clamp(140, 17.5vw, 180) / 모바일 60
 // =============================================================
 
 @use "../variables" as v;
@@ -31,7 +32,7 @@
         row,
         v.$sp-3
       ); // 아이콘-글자 간격 12 (시안 11)
-      font-size: v.$sp-3;
+      font-size: v.$fs-xs; // $sp-3 과 같은 12px 이지만, 폰트에는 폰트 변수를 쓴다
     }
   }
 
@@ -45,7 +46,6 @@
 
     @include m.mobile {
       margin-top: v.$sp-5;
-      font-size: v.$fs-xs;
     }
   }
 }
