@@ -7,10 +7,22 @@
   <title>Seonmi Sim | Portfolio</title>
   <meta name="description" content="웹 퍼블리셔 심선미 포트폴리오" />
 
-  <!-- Open Graph -->
+  <!-- 파비콘 — public/ 안의 파일은 Vite 가 해시를 붙이지 않고 루트로 그대로 복사한다 -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Open Graph — 카카오톡·슬랙 등에 링크를 붙였을 때 뜨는 미리보기 -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="Seonmi Sim | Portfolio" />
   <meta property="og:description" content="웹 퍼블리셔 심선미 포트폴리오" />
+  <!-- og 이미지·주소는 반드시 절대 URL 이어야 한다 (도메인이 바뀌면 여기도 함께 고칠 것) -->
+  <meta property="og:url" content="https://brilliant-gaufre-3d29b3.netlify.app/" />
+  <meta property="og:image" content="https://brilliant-gaufre-3d29b3.netlify.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SEONMI'S PORTFOLIO — 웹 퍼블리셔 심선미 포트폴리오" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Fonts: Roboto(디스플레이 500·700) / Noto Sans KR(기본 300·400·700) / Chewy(포인트 400) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -373,7 +385,7 @@
         </li>
       </ul>
 
-      <div class="marquee  marquee--full" aria-hidden="true">
+      <div class="marquee marquee--full" aria-hidden="true">
         <ul class="marquee__track">
           <li class="marquee__item"><img src="./src/img/design/lotte_logo.png" alt=""></li>
           <li class="marquee__item"><img src="./src/img/design/marketB_logo.png" alt=""></li>
@@ -456,14 +468,20 @@
 
         <ul class="sns-list footer__sns">
           <li class="sns-list__item">
-            <img src="./src/img/footer/mail.png" alt="">s2m9730@gmail.com
+            <a class="sns-list__link" href="mailto:s2m9730@gmail.com">
+              <img src="./src/img/footer/mail.png" alt="">s2m9730@gmail.com
+            </a>
           </li>
           <li class="sns-list__item">
-            <img src="./src/img/footer/call.png" alt="">+82 10-5311-5234
+            <a class="sns-list__link" href="tel:+821053115234">
+              <img src="./src/img/footer/call.png" alt="">+82 10-5311-5234
+            </a>
           </li>
           <li class="sns-list__item">
-
-            <img src="./src/img/footer/kakao.png" alt="">kakao ID : tjsal1699@hanmail.net
+            <!-- 카카오는 열 주소(오픈채팅 링크)가 없어 ID 만 보여준다. 링크가 아니므로 span -->
+            <span class="sns-list__link">
+              <img src="./src/img/footer/kakao.png" alt="">kakao ID : tjsal1699@hanmail.net
+            </span>
           </li>
         </ul>
       </div>

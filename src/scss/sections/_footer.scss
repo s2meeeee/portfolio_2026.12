@@ -24,15 +24,32 @@
       margin-top: v.$sp-8;
     }
   }
-  .sns-list {
-    &__item {
-      @include m.flex(
-        flex-start,
-        center,
-        row,
-        v.$sp-3
-      ); // 아이콘-글자 간격 12 (시안 11)
-      font-size: v.$fs-xs; // $sp-3 과 같은 12px 이지만, 폰트에는 폰트 변수를 쓴다
+
+  // 연락처 한 줄 — 메일·전화는 <a>, 카카오 ID 는 <span>.
+  // 열 주소가 있고 없고만 다르지 생김새는 같아야 하므로 클래스를 공유한다.
+  .sns-list__link {
+    @include m.flex(
+      flex-start,
+      center,
+      row,
+      v.$sp-3
+    ); // 아이콘-글자 간격 12 (시안 11)
+
+    min-height: v.$touch-min; // 손가락으로 누를 최소 높이 44 — WCAG 2.5.5
+    font-size: v.$fs-xs; // $sp-3 과 같은 12px 이지만, 폰트에는 폰트 변수를 쓴다
+  }
+
+  // 누를 수 있는 것(a)만 반응한다. 카카오 ID(span)는 그대로 둔다.
+  a.sns-list__link {
+    transition: opacity v.$transition-base;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.7;
+    }
+
+    @include m.reduce-motion {
+      transition: none;
     }
   }
 

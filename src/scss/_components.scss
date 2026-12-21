@@ -138,6 +138,13 @@
     --marquee-gap: #{v.$sp-4};
   }
 
+  // design 섹션 끝 — 위 3종과 달리 브랜드 로고 "6종"을 한 벌로 돌린다.
+  // 지금은 기본값과 같은 수치지만, 기본값이 바뀌어도 이 띠는 흔들리지 않게 적어둔다.
+  &--full {
+    --marquee-img-h: 70%;
+    --marquee-gap: #{v.$sp-5};
+  }
+
   // 마우스 올리면 멈춤
   &:hover &__track {
     animation-play-state: paused;
